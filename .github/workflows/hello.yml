@@ -1,0 +1,26 @@
+# .github/workflows/hello.yml
+
+name: Hello Workflow                  # Nom affiché sur GitHub
+
+on:                                   # QUAND se déclencher
+  push:                               # À chaque push
+    branches: [main, 'feature/**']    # Sur main ou toute branche feature/
+
+jobs:                                 # Liste des jobs
+
+  hello:                              # Nom du job
+    runs-on: ubuntu-latest            # Machine virtuelle Linux
+    
+    steps:                            # Étapes du job
+      
+      - name: Télécharger le code     # Step 1 : récupérer le code
+        uses: actions/checkout@v3
+      
+      - name: Afficher un message     # Step 2 : afficher du texte
+        run: echo "🎉 Hello Younes, GitHub Actions fonctionne !"
+      
+      - name: Lister les fichiers     # Step 3 : voir ce qui est là
+        run: ls -la
+      
+      - name: Afficher la version Python   # Step 4 : commande système
+        run: python --version
