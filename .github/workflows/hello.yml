@@ -24,3 +24,5 @@ jobs:                                 # Liste des jobs
       
       - name: Afficher la version Python   # Step 4 : commande système
         run: python --version
+      - name: Afficher la date courante
+        run: date
