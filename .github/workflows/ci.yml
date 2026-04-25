@@ -32,6 +32,8 @@ jobs:                                 # QUOI
       - name: Lancer flake8
         run: flake8 src/ tests/ --max-line-length=100
 
+
+
   # ═══════════════════════════════════
   # JOB 2 : Lancer les tests
   # ═══════════════════════════════════
@@ -53,3 +55,6 @@ jobs:                                 # QUOI
       
       - name: Lancer les tests
         run: pytest -v
+
+
+        
