@@ -1,0 +1,55 @@
+# .github/workflows/ci.yml
+
+name: CI - Tests & Lint               # Nom du workflow
+
+on:                                   # QUAND
+  push:
+    branches: [main, 'feature/**']    # Push sur main ou feature/*
+  pull_request:
+    branches: [main]                  # PR vers main
+
+jobs:                                 # QUOI
+
+  # ═══════════════════════════════════
+  # JOB 1 : Vérifier la qualité du code
+  # ═══════════════════════════════════
+  lint:
+    name: Linting (qualité du code)
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Télécharger le code
+        uses: actions/checkout@v3
+      
+      - name: Installer Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Installer flake8
+        run: pip install flake8
+      
+      - name: Lancer flake8
+        run: flake8 src/ tests/ --max-line-length=100
+
+  # ═══════════════════════════════════
+  # JOB 2 : Lancer les tests
+  # ═══════════════════════════════════
+  test:
+    name: Tests Pytest
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Télécharger le code
+        uses: actions/checkout@v3
+      
+      - name: Installer Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      
+      - name: Lancer les tests
+        run: pytest -v
