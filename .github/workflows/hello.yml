@@ -26,3 +26,5 @@ jobs:                                 # Liste des jobs
         run: python --version
       - name: Afficher la date courante
         run: date
+      - name: Afficher la date courante
+        run: TZ='Africa/Casablanca' date '+%A %d %B %Y - %H:%M'
